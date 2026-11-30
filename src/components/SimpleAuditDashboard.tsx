@@ -60,6 +60,7 @@ export const SimpleAuditDashboard: React.FC<SimpleAuditDashboardProps> = ({
   const enabledCustomItems = useMemo(() => customItems.filter(c => c.enabled), [customItems]);
 
   const [bulkAngleQty, setBulkAngleQty] = useState<string>('10');
+  const [bulkRoadAdd, setBulkRoadAdd] = useState<string>('25');
   const [collapsedFields, setCollapsedFields] = useState<Record<string, boolean>>({ toolbar: false });
   const [fullscreenCardId, setFullscreenCardId] = useState<string | null>(null);
   const [auditNotesDraft, setAuditNotesDraft] = useState<string>(project.auditNotes ?? '');
@@ -1650,11 +1651,39 @@ export const SimpleAuditDashboard: React.FC<SimpleAuditDashboardProps> = ({
                           void captureLocationForInput('roadMeasurement', 'Road Length', `${roadLen + step} ${items.roadMeasurement.unit}`);
                           handleSetRoadLen(roadLen + step);
                         }}
-                        className="min-h-[40px] py-2 px-2 bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-900 text-xs font-semibold rounded-lg tabular-nums whitespace-nowrap active:scale-[0.97] transition duration-150"
+                        className="min-h-[40px] py-2 px-2 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-600 text-slate-950 dark:text-slate-100 text-xs font-semibold rounded-lg tabular-nums whitespace-nowrap active:scale-[0.97] transition duration-150"
                       >
                         +{step}{items.roadMeasurement.unit}<span className="hidden sm:inline"> Length</span>
                       </button>
                     ))}
+                  </div>
+
+                  <div className="flex items-center gap-2 pt-1">
+                    <input
+                      type="number"
+                      inputMode="decimal"
+                      step="any"
+                      min="0"
+                      value={bulkRoadAdd}
+                      onChange={(e) => setBulkRoadAdd(e.target.value)}
+                      placeholder={`Add custom ${items.roadMeasurement.unit}`}
+                      aria-label="Custom length to add"
+                      className={`${inputClass} min-w-0 flex-1`}
+                    />
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const val = parseFloat(bulkRoadAdd);
+                        if (!isNaN(val) && val > 0) {
+                          void captureLocationForInput('roadMeasurement', 'Road Length', `${roadLen + val} ${items.roadMeasurement.unit}`);
+                          handleSetRoadLen(roadLen + val);
+                        }
+                      }}
+                      className="min-h-[42px] px-4 py-2 bg-slate-950 dark:bg-amber-400 hover:bg-slate-800 dark:hover:bg-amber-300 text-white dark:text-slate-950 text-xs font-bold rounded-lg transition duration-150 inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 active:scale-[0.97]"
+                    >
+                      <Plus className="w-4 h-4" />
+                      <span>Add Length</span>
+                    </button>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-slate-100">
