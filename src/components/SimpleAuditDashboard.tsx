@@ -583,6 +583,12 @@ export const SimpleAuditDashboard: React.FC<SimpleAuditDashboardProps> = ({
       }
     }
     updateCounts({ roadSections: current });
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(`Road length ${safeLen} meters`);
+      utterance.rate = 1.1;
+      window.speechSynthesis.speak(utterance);
+    }
   };
 
   const handleSetRoadChainageStart = (val: string) => {
@@ -760,6 +766,12 @@ export const SimpleAuditDashboard: React.FC<SimpleAuditDashboardProps> = ({
       }
     }
     updateCounts({ roadSections: current });
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(`Side drain ${safeLen} meters`);
+      utterance.rate = 1.1;
+      window.speechSynthesis.speak(utterance);
+    }
   };
 
   const handleSetCustomItemQty = (itemId: string, newQty: number) => {
